@@ -1,202 +1,67 @@
-# A Fortaleza do Guardiao — RPG em Java (console)
+# A Fortaleza do Guardião
 
-Projeto final de POO. Um RPG curto de turnos: o jogador cria um personagem, escolhe uma classe e enfrenta
-3 batalhas em ordem (Goblin, Esqueleto e o chefe Guardiao da Fortaleza).
+Este é o meu projeto final da disciplina de Programação Orientada a Objetos. É um jogo de RPG por turnos feito em Java, que roda no terminal. O jogador cria um personagem, escolhe uma classe e enfrenta três batalhas: o Goblin, o Esqueleto e o chefe Guardião da Fortaleza.
 
-## Como executar
+## Como rodar
 
-Precisa apenas do JDK (versao 11 ou mais nova). Confira com `java -version` e `javac -version`.
+É preciso ter o Java instalado na versão 11 ou mais nova.
 
-Baixar o codigo:
-
-```bash
-git clone https://github.com/gabrieltakashi08/game_java.git
-cd game_java
-```
-
-Compilar e rodar no Linux/Mac:
+Primeiro, compile o projeto:
 
 ```bash
 javac -d bin $(find src -name "*.java")
 ```
 
+Depois, rode o jogo:
+
 ```bash
 java -cp bin rpg.app.Main
 ```
 
-No Windows (PowerShell), compile com:
+No Windows, pelo PowerShell, o comando para compilar é:
 
 ```bash
 javac -d bin (Get-ChildItem -Recurse src -Filter *.java).FullName
 ```
 
-No Windows (Prompt de Comando / cmd):
-
-```bash
-dir /s /b src\*.java > fontes.txt
-javac -d bin @fontes.txt
-```
-
-Depois rode com `java -cp bin rpg.app.Main`. So precisa compilar de novo se mudar o codigo.
-
-Pela IDE (IntelliJ, Eclipse): abra a pasta `game_java` e rode `src/rpg/app/Main.java`.
-
-### No VS Code
-
-O projeto ja vem configurado para o VS Code (pasta `.vscode/`).
-
-1. Instale o JDK (11 ou mais novo) e, no VS Code, a extensao **Extension Pack for Java**
-   (`vscjava.vscode-java-pack`). O VS Code sugere essa extensao sozinho ao abrir a pasta.
-2. Abra a **pasta** `game_java` (Arquivo > Abrir Pasta...), nao um arquivo solto. A pasta `src` ja e
-   reconhecida como raiz do codigo, entao os pacotes `rpg.app`, `rpg.item` etc. nao dao erro.
-3. Para jogar, escolha uma das opcoes:
-   - Aperte **F5** (ou Executar > Iniciar Depuracao) e escolha **Jogar (rpg.app.Main)**; ou
-   - Abra `src/rpg/app/Main.java` e clique em **Run** acima do `main`; ou
-   - Terminal > Executar Tarefa... > **Rodar o jogo** (compila em `bin/` e roda no terminal).
-4. O jogo roda no **Terminal** do VS Code (a aba "Console de Depuracao" nao aceita digitar), e e la
-   que voce digita as opcoes.
-
-Se aparecer erro de pacote errado (ex.: "The declared package does not match"), confira se voce abriu a
-pasta `game_java` inteira e rode o comando `Java: Clean Java Language Server Workspace` (Ctrl+Shift+P).
+Também dá para rodar pelo Visual Studio Code: basta abrir a pasta `game_java`, instalar a extensão "Extension Pack for Java" e apertar F5. O jogo aparece no terminal do Visual Studio Code.
 
 ## Como jogar
 
-1. Escolha **Novo jogo**, digite o nome, a classe e um grito de guerra.
-2. No menu entre as batalhas: consultar personagem, ver o inventario / trocar arma, ou iniciar a proxima batalha.
-3. Em cada turno: **1** ataque comum, **2** habilidade especial (gasta energia), **3** usar item.
-4. Recompensas: Pocao de cura apos a 1a batalha e a arma reforcada da sua classe apos a 2a.
-   Vida e energia sao restauradas entre as batalhas.
+1. Escolha "Novo jogo", digite o nome do personagem, a classe e um grito de guerra.
+2. Entre as batalhas, você pode ver o personagem, abrir o inventário, trocar de arma ou começar a próxima batalha.
+3. Em cada turno, você escolhe entre atacar, usar a habilidade especial (que gasta energia) ou usar um item.
+4. Depois da primeira batalha você ganha uma poção de cura, e depois da segunda ganha uma arma mais forte.
 
 ## Classes
 
-| Classe | Vida | Ataque | Defesa | Energia | Arma inicial / reforcada | Habilidade |
-|---|---|---|---|---|---|---|
-| Guerreiro | 140 | 18 | 8 | 30 | Espada curta / Espada longa | Golpe poderoso (10): `max(1, 2*ataque - defesa)` |
-| Mago | 100 | 22 | 4 | 50 | Cajado / Cajado arcano | Bola de fogo (12): `max(1, ataque + 12 - defesa/2)` |
-| Arqueiro | 120 | 20 | 6 | 40 | Arco / Arco longo | Tiro preciso (8): `ataque + 4`, ignora defesa |
-| **Paladino** | 130 | 17 | 9 | 36 | Martelo / Martelo sagrado | Luz sagrada (12): ataque comum + cura 20 de vida |
-| **Bardo** | 115 | 17 | 5 | 45 | Alaude velho / Alaude encantado | Solo de alaude (10): rola uma "nota" de 1 a 6 |
+| Classe | Vida | Ataque | Defesa | Energia | Habilidade |
+|---|---|---|---|---|---|
+| Guerreiro | 140 | 18 | 8 | 30 | Golpe poderoso |
+| Mago | 100 | 22 | 4 | 50 | Bola de fogo |
+| Arqueiro | 120 | 20 | 6 | 40 | Tiro preciso, que ignora a defesa |
+| Paladino | 130 | 17 | 9 | 36 | Luz sagrada, que ataca e cura ao mesmo tempo |
+| Bardo | 115 | 17 | 5 | 45 | Solo de alaúde, que depende da sorte |
 
-Armas iniciais dao +4 e as reforcadas +8. O chefe soma +4 no ataque (`max(1, 20 + 4 - defesa)`).
+## O que eu acrescentei
 
-## Mudancas em relacao ao roteiro (diferenciais)
+- Coloquei cinco classes em vez de três, criando o Paladino e o Bardo.
+- A habilidade do Bardo sorteia uma nota de 1 a 6. Se sair 6, o dano é dobrado. Se sair 1, ele desafina e causa pouco dano.
+- O jogador escolhe um grito de guerra, que o personagem grita toda vez que usa a habilidade.
+- Os monstros provocam o jogador com uma frase diferente a cada turno.
 
-- **5 classes em vez de 3**: Paladino (ataca e se cura ao mesmo tempo) e Bardo.
-- **Bardo e a sorte**: a habilidade rola uma nota de 1 a 6. Nota 6 = *NOTA PERFEITA* (dano dobrado);
-  nota 1 = desafinou (so 5 de dano); as outras = `ataque + nota*3`. Sempre ignora a defesa (som atravessa armadura).
-- **Grito de guerra**: o jogador escolhe uma frase que o personagem grita toda vez que usa a habilidade.
-- **Monstros provocadores**: cada monstro tem uma lista (`ArrayList<String>`) de provocacoes engracadas
-  e solta uma delas a cada turno.
+## Organização do código
 
-## Organizacao (pacotes)
+- `rpg.app`: classes que iniciam o jogo, controlam os menus e leem o que o jogador digita.
+- `rpg.personagem`: o personagem base, as cinco classes do jogador, os monstros e o chefe.
+- `rpg.item`: os itens, as armas, as poções e o inventário.
+- `rpg.combate`: o sistema de combate, que controla os turnos e decide quem venceu.
 
-- `rpg.app` — `Main` (so inicia), `Jogo` (menus, etapas, recompensas), `Entrada` (unico `Scanner`, valida numeros).
-- `rpg.personagem` — `Personagem` (abstrata), `Jogador` (abstrata), as 5 classes, `Monstro` e `Chefe`.
-- `rpg.item` — `Item` (abstrata), `Arma`, `Pocao`, interface `Consumivel` e `Inventario`.
-- `rpg.combate` — `SistemaCombate` (ordem dos turnos, vitoria/derrota).
+## Conceitos de Programação Orientada a Objetos usados
 
-## Conceitos de POO usados
-
-- **Encapsulamento**: atributos `private`; vida so muda por `receberDano`/`recuperarVida` (fica entre 0 e o maximo),
-  energia so por `prepararHabilidade`/`restaurar` (nunca fica negativa).
-- **Heranca e abstracao**: `Personagem -> Jogador -> Guerreiro/Mago/...` e `Personagem -> Monstro -> Chefe`,
-  com `super(...)` nos construtores.
-- **Polimorfismo**: o combate chama `jogador.usarHabilidade(inimigo)` e `inimigo.atacar(jogador)` sem saber o tipo;
-  cada classe usa sua propria versao (`@Override`).
-- **Interface**: `Jogador.usarItem` verifica se o item e `Consumivel` e chama `usar()` por essa interface;
-  so remove do inventario se retornar `true` (pocao com vida cheia ou arma sao recusadas).
-- **Relacionamentos**: `Jogador` possui um `Inventario`; a arma equipada e uma referencia a um item desse inventario.
-- **Colecoes**: `ArrayList<Item>` no inventario, `ArrayList<Monstro>` com as etapas (chefe por ultimo)
-  e `ArrayList<String>` com as provocacoes.
-
-## Diagrama de classes
-
-```mermaid
-classDiagram
-    class Personagem {
-        <<abstract>>
-        -String nome
-        -int vidaMaxima
-        -int vidaAtual
-        -int ataque
-        -int defesa
-        +atacar(Personagem alvo)
-        +receberDano(int dano)
-        +recuperarVida(int pontos) int
-        +estaVivo() boolean
-        +getAtaqueTotal() int
-    }
-    class Jogador {
-        <<abstract>>
-        -int energiaMaxima
-        -int energiaAtual
-        -Inventario inventario
-        -Arma armaEquipada
-        -String gritoDeGuerra
-        +usarHabilidade(Personagem alvo)* boolean
-        +criarArmaReforcada()* Arma
-        +equiparArma(Arma arma) boolean
-        +usarItem(Item item) boolean
-        +restaurar()
-    }
-    class Monstro {
-        -ArrayList~String~ provocacoes
-        +provocar() String
-    }
-    class Chefe {
-        +atacar(Personagem alvo)
-    }
-    class Item {
-        <<abstract>>
-        -String nome
-        -String descricao
-        +getTipo()* String
-        +getEfeito()* String
-    }
-    class Consumivel {
-        <<interface>>
-        +usar(Jogador jogador) boolean
-    }
-    class Arma { -int bonusAtaque }
-    class Pocao { -int cura }
-    class Inventario {
-        -ArrayList~Item~ itens
-        +adicionar(Item)
-        +getItem(int) Item
-        +remover(Item) boolean
-        +contem(Item) boolean
-        +listar(Arma)
-    }
-    class SistemaCombate {
-        -Jogador jogador
-        -Monstro inimigo
-        +iniciar() boolean
-    }
-    class Jogo {
-        -Jogador jogador
-        -ArrayList~Monstro~ inimigos
-        -int etapaAtual
-        +executar()
-    }
-
-    Personagem <|-- Jogador
-    Personagem <|-- Monstro
-    Monstro <|-- Chefe
-    Jogador <|-- Guerreiro
-    Jogador <|-- Mago
-    Jogador <|-- Arqueiro
-    Jogador <|-- Paladino
-    Jogador <|-- Bardo
-    Item <|-- Arma
-    Item <|-- Pocao
-    Consumivel <|.. Pocao
-    Jogador *-- Inventario : possui
-    Inventario o-- Item : contem
-    Jogador --> Arma : armaEquipada
-    SistemaCombate --> Jogador
-    SistemaCombate --> Monstro
-    Jogo --> Jogador
-    Jogo o-- Monstro : etapas
-    Jogo ..> SistemaCombate : cria
-    Main ..> Jogo
-```
+- Encapsulamento: os atributos são privados e só mudam por meio de métodos.
+- Herança: as classes do jogador herdam de `Jogador`, e os monstros herdam de `Monstro`. Todos herdam de `Personagem`.
+- Abstração: `Personagem`, `Jogador` e `Item` são classes abstratas.
+- Polimorfismo: cada classe tem a sua própria versão da habilidade especial e do ataque.
+- Interface: as poções implementam a interface `Consumivel`.
+- Coleções: o inventário, a lista de monstros e as provocações usam `ArrayList`.
