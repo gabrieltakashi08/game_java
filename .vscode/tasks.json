@@ -1,0 +1,25 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Compilar",
+            "type": "shell",
+            "linux": { "command": "mkdir -p bin && javac -encoding UTF-8 -d bin $(find src -name '*.java')" },
+            "osx": { "command": "mkdir -p bin && javac -encoding UTF-8 -d bin $(find src -name '*.java')" },
+            "windows": {
+                "command": "javac -encoding UTF-8 -d bin (Get-ChildItem -Recurse src -Filter *.java).FullName",
+                "options": { "shell": { "executable": "powershell.exe" } }
+            },
+            "group": { "kind": "build", "isDefault": true },
+            "problemMatcher": []
+        },
+        {
+            "label": "Rodar o jogo",
+            "type": "shell",
+            "command": "java -cp bin rpg.app.Main",
+            "dependsOn": "Compilar",
+            "presentation": { "focus": true, "panel": "dedicated" },
+            "problemMatcher": []
+        }
+    ]
+}

@@ -40,7 +40,25 @@ javac -d bin @fontes.txt
 
 Depois rode com `java -cp bin rpg.app.Main`. So precisa compilar de novo se mudar o codigo.
 
-Pela IDE (IntelliJ, VS Code, Eclipse): abra a pasta `game_java` e rode `src/rpg/app/Main.java`.
+Pela IDE (IntelliJ, Eclipse): abra a pasta `game_java` e rode `src/rpg/app/Main.java`.
+
+### No VS Code
+
+O projeto ja vem configurado para o VS Code (pasta `.vscode/`).
+
+1. Instale o JDK (11 ou mais novo) e, no VS Code, a extensao **Extension Pack for Java**
+   (`vscjava.vscode-java-pack`). O VS Code sugere essa extensao sozinho ao abrir a pasta.
+2. Abra a **pasta** `game_java` (Arquivo > Abrir Pasta...), nao um arquivo solto. A pasta `src` ja e
+   reconhecida como raiz do codigo, entao os pacotes `rpg.app`, `rpg.item` etc. nao dao erro.
+3. Para jogar, escolha uma das opcoes:
+   - Aperte **F5** (ou Executar > Iniciar Depuracao) e escolha **Jogar (rpg.app.Main)**; ou
+   - Abra `src/rpg/app/Main.java` e clique em **Run** acima do `main`; ou
+   - Terminal > Executar Tarefa... > **Rodar o jogo** (compila em `bin/` e roda no terminal).
+4. O jogo roda no **Terminal** do VS Code (a aba "Console de Depuracao" nao aceita digitar), e e la
+   que voce digita as opcoes.
+
+Se aparecer erro de pacote errado (ex.: "The declared package does not match"), confira se voce abriu a
+pasta `game_java` inteira e rode o comando `Java: Clean Java Language Server Workspace` (Ctrl+Shift+P).
 
 ## Como jogar
 
