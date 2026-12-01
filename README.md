@@ -12,7 +12,6 @@ Baixar o codigo:
 ```bash
 git clone https://github.com/gabrieltakashi08/game_java.git
 cd game_java
-git checkout claude/relaxed-franklin-grmhy6
 ```
 
 Compilar e rodar no Linux/Mac:
