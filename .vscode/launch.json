@@ -6,7 +6,6 @@
             "name": "Jogar (rpg.app.Main)",
             "request": "launch",
             "mainClass": "rpg.app.Main",
-            "projectName": "game_java",
             "console": "integratedTerminal"
         }
     ]
